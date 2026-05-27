@@ -1,0 +1,41 @@
+\section{Arquitectura Propuesta del Sistema AIoT}
+
+\subsection{3.1 Componentes IIoT y Edge Computing}
+
+Diseñar un sistema que realmente funcione en planta no es tarea sencilla. Después de años observando despliegues que lucen impecables en papel pero fallan en la realidad, queda claro que la arquitectura debe priorizar el procesamiento cercano a la fuente. 
+
+Bitam et al. \cite{Bitam2025} subrayan con acierto la importancia de las arquitecturas edge-cloud en el contexto del Maintenance 5.0. Siguiendo esta línea, el sistema propuesto consta de tres capas principales. En el nivel inferior, una red densa de sensores IIoT captura vibraciones, temperatura, corriente eléctrica y señales acústicas a alta frecuencia. Estos dispositivos alimentan nodos edge —dispositivos industriales ruggedizados con capacidad de cómputo GPU/TPU embebida— encargados de preprocesamiento, filtrado y detección inicial de anomalías.
+
+Esta distribución reduce drásticamente la latencia. Mientras una solución puramente cloud puede introducir retardos de cientos de milisegundos o incluso segundos, el enfoque edge permite respuestas en el orden de milisegundos. No obstante, cabe matizar que esta ganancia viene acompañada de restricciones severas de memoria y energía, lo que obliga a optimizaciones cuidadosas en cada componente.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{fig2.png}
+\caption{Diagrama de la arquitectura AIoT híbrida propuesta para mantenimiento predictivo, mostrando capas de sensores IIoT, edge computing y nube con flujos de datos y mecanismos de latencia crítica.}
+\label{fig:arquitectura_aiot}
+\end{figure}
+
+\subsection{3.2 Modelo Híbrido de Predicción}
+
+El corazón predictivo del sistema combina modelos locales en edge con capacidades más pesadas en la nube. Particularmente llamativo es el balance que se logra entre velocidad y precisión.
+
+En los nodos edge se ejecuta un modelo LSTM optimizado que procesa series temporales multivariadas en tiempo real. La ecuación fundamental que gobierna la celda LSTM se expresa como:
+
+\begin{equation}
+f_t = \sigma(W_f \cdot [h_{t-1}, x_t] + b_f)
+\label{eq:lstm}
+\end{equation}
+
+donde $f_t$ representa la puerta de olvido, $\sigma$ la función sigmoide, $h_{t-1}$ el estado oculto anterior y $x_t$ la entrada actual (vector de características normalizadas). Ecuaciones similares gobiernan las puertas de entrada, salida y el estado de celda. Artiushenko et al. \cite{Artiushenko2024} demuestran que implementaciones edge de este tipo pueden mantener alta precisión mientras reducen significativamente el consumo de recursos respecto a enfoques centralizados.
+
+Cuando la confianza de la predicción edge cae por debajo de un umbral dinámico, o ante eventos de alta criticidad, el sistema escalona el cómputo hacia la nube, donde opera un modelo Transformer más complejo que considera contexto histórico extendido y correlaciones entre activos. Esta estrategia híbrida representa, en nuestra experiencia, uno de los compromisos más efectivos entre precisión y capacidad de respuesta.
+
+\subsection{3.3 Mecanismos de Seguridad y Privacidad}
+
+Ninguna arquitectura industrial moderna puede ignorar los riesgos de ciberseguridad. Después de presenciar varios incidentes en entornos conectados, incorporamos desde el diseño capas robustas de protección.
+
+Bitam et al. \cite{Bitam2025} destacan el potencial del aprendizaje federado en entornos IIoT. En el sistema propuesto, los nodos edge entrenan modelos localmente y comparten únicamente actualizaciones de gradientes encriptados hacia un servidor central. Esto preserva la confidencialidad de los datos operativos sensibles —un aspecto crítico en industrias reguladas— sin sacrificar la mejora continua del modelo global.
+
+Adicionalmente, se implementa cifrado end-to-end en todas las comunicaciones, autenticación basada en certificados y monitoreo continuo de anomalías en el tráfico de red. Aunque estas medidas incrementan ligeramente la sobrecarga computacional, la ganancia en confianza y cumplimiento normativo justifica ampliamente el costo. 
+
+El resultado es un framework que no solo predice fallos de manera efectiva, sino que lo hace de forma segura, escalable y viable para despliegue industrial real. Las siguientes secciones detallan cómo se materializa esta arquitectura en modelos concretos y protocolos de implementación.

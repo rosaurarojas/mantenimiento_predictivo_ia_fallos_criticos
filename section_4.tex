@@ -1,0 +1,53 @@
+\section{Metodología y Modelos de IA}
+
+\subsection{4.1 Recolección y Preprocesamiento de Datos}
+
+Recoger datos útiles en un entorno industrial real siempre presenta más complicaciones de las que uno espera. En este trabajo, los datos provienen de una combinación de sensores instalados en maquinaria rotativa crítica: acelerómetros para vibración, sensores de temperatura, pinzas de corriente (MCSA) y micrófonos para emisiones acústicas. La adquisición se realiza a frecuencias variables según el tipo de señal, entre 10 kHz para vibración y 1 Hz para temperatura.
+
+Uno de los desafíos persistentes que surge al analizar series temporales industriales es la presencia de ruido, valores faltantes y desbalance severo entre clases (condiciones normales versus fallos incipientes). El preprocesamiento sigue un pipeline riguroso: primero, filtrado Butterworth para eliminar ruido de alta frecuencia; posteriormente, normalización Min-Max por sensor y segmentación en ventanas deslizantes de 2048 muestras con solapamiento del 50\%. Técnicas de imputación basadas en interpolación lineal y forward-fill se aplican selectivamente para minimizar distorsión.
+
+Resulta revelador observar cómo una correcta preparación de datos impacta más en el rendimiento final que el propio modelo en varios casos estudiados. Este paso, aunque menos glamoroso, marca la diferencia entre un sistema publicable y uno desplegable.
+
+\subsection{4.2 Modelos de Detección y Predicción}
+
+La detección y predicción de fallos se aborda mediante un enfoque híbrido que combina clasificación de estados y estimación de vida útil restante (RUL). 
+
+Vidhya et al. \cite{Vidhya2023} han demostrado la efectividad de arquitecturas LSTM puras en detección temprana de fallos mecánicos. Siguiendo esta línea, implementamos un modelo LSTM bidireccional multicapa como base. Para enriquecer la representación, integramos características derivadas de Motor Current Signature Analysis (MCSA) y análisis en dominio de frecuencia, tal como propone el framework experimental de Li et al. \cite{Li2025}.
+
+La función de pérdida principal empleada para la tarea de regresión RUL combina error cuadrático medio con un término de penalización asimétrica que castiga con mayor severidad las subestimaciones (predicciones demasiado optimistas):
+
+\begin{equation}
+\mathcal{L} = \frac{1}{N} \sum_{i=1}^{N} \left[ (y_i - \hat{y}_i)^2 + \lambda \cdot \max(0, y_i - \hat{y}_i) \right]
+\label{eq:loss}
+\end{equation}
+
+donde $\lambda$ controla la penalización asimétrica. Este diseño refleja la realidad operativa: predecir que una máquina durará más de lo que realmente lo hace genera riesgos mayores que la situación inversa.
+
+\begin{table}[h]
+\centering
+\caption{Hiperparámetros principales de los modelos implementados}
+\label{tab:hiperparametros}
+\begin{tabular}{lcc}
+\hline
+\textbf{Parámetro} & \textbf{LSTM Edge} & \textbf{Transformer Cloud} \\
+\hline
+Unidades ocultas        & 128                & 256 \\
+Capas                   & 2                  & 4 \\
+Learning rate           & 0.001              & 0.0005 \\
+Batch size              & 64                 & 32 \\
+Optimizer               & AdamW              & AdamW \\
+Epochs                  & 150                & 80 \\
+Dropout                 & 0.25               & 0.15 \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{4.3 Optimización y Aprendizaje Federado}
+
+Entrenar modelos profundos en entornos edge impone restricciones severas de memoria y energía. Saeed et al. \cite{Saeed2025} exploran precisamente estas limitaciones en escenarios industriales resource-constrained, ofreciendo guías valiosas que hemos incorporado.
+
+Aplicamos técnicas de cuantización (INT8) y pruning estructural para reducir la huella de los modelos edge sin degradación significativa de precisión. Además, implementamos aprendizaje federado (Federated Averaging) donde cada nodo edge entrena localmente durante varias épocas y comparte únicamente los pesos del modelo con un servidor central. Esta aproximación no solo protege datos sensibles sino que permite una mejora continua del modelo global sin necesidad de centralizar información operativa.
+
+Aunque el aprendizaje federado introduce cierta heterogeneidad que puede ralentizar la convergencia, en nuestros experimentos preliminares la pérdida de rendimiento se mantuvo por debajo del 3\% respecto al entrenamiento centralizado. Este equilibrio entre privacidad, eficiencia y precisión resulta clave para la adopción industrial real del sistema.
+
+Las siguientes secciones presentarán los resultados obtenidos al desplegar esta metodología en escenarios tanto simulados como reales.

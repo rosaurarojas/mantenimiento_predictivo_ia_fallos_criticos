@@ -1,0 +1,20 @@
+{
+    "fig1.png": {
+        "prompt_ia": "2D technical vector diagram, engineering schematic, flat design, minimalista, fondo blanco puro, colores azul cobalto #0047AB y gris técnico #4A4A4A, negro para líneas principales. Diagrama de flujo horizontal mostrando evolución temporal de estrategias de mantenimiento: Reactive Maintenance (ícono de máquina rota), Preventive Maintenance (calendario), Predictive Maintenance (gráficas de sensores), AI-Driven PdM / Maintenance 5.0 (red neuronal + IIoT). Flechas direccionales claras con etiquetas técnicas cortas debajo de cada etapa, estilo limpio IEEE, sin sombras, sin gradientes, sin texto incrustado dentro de iconos, composición equilibrada y profesional"
+    },
+    "fig2.png": {
+        "prompt_ia": "2D technical vector diagram, engineering schematic, flat design, minimalista, fondo blanco puro, colores azul cobalto #0047AB y gris técnico #4A4A4A, negro para líneas y flechas. Diagrama de arquitectura por capas vertical: capa inferior Sensores IIoT (iconos de vibración, temperatura, corriente), capa intermedia Edge Nodes (dispositivos industriales con GPU), capa superior Cloud Platform. Flechas bidireccionales claras mostrando flujos de datos en tiempo real y actualizaciones federadas. Bloques rectangulares limpios con etiquetas técnicas cortas, líneas de latencia crítica marcadas en rojo sutil, estilo profesional IEEE, sin sombras, sin gradientes, sin texto incrustado dentro de iconos, composición equilibrada y técnica"
+    },
+    "fig3.png": {
+        "prompt_ia": "2D technical vector diagram, engineering schematic, flat design, minimalista, fondo blanco puro, colores azul cobalto #0047AB y gris técnico #4A4A4A, negro para líneas. Diagrama de flujo del pipeline metodológico completo: bloques secuenciales desde Recolección de Datos (sensores), Preprocesamiento (filtrado y ventanas), Feature Extraction (tiempo y frecuencia), Modelos (LSTM Edge y Transformer), Optimización y Federated Learning. Flechas direccionales claras, iconos técnicos simples para cada etapa, estilo limpio y profesional IEEE, sin sombras, sin gradientes, sin texto incrustado dentro de iconos, composición equilibrada y técnica"
+    },
+    "figura3.png": {
+        "prompt_ia": "2D technical vector diagram, engineering schematic, flat design, minimalista, fondo blanco puro, colores azul cobalto #0047AB y gris técnico #4A4A4A, negro para líneas, curvas ROC comparativas múltiples líneas suaves (modelo propuesto en azul cobalto más gruesa, baselines en gris), ejes claramente marcados sin texto incrustado, leyenda con marcadores geométricos simples, estilo limpio y profesional, sin sombras, sin gradientes, sin elementos decorativos"
+    },
+    "figura4.png": {
+        "prompt_ia": "2D technical vector diagram, engineering schematic, flat design, minimalista, fondo blanco puro, colores azul cobalto #0047AB y gris técnico #4A4A4A, negro para líneas y flechas, diagrama de bloques conceptual mostrando flujo desde sensores hasta alertas predictivas y reducción de costos, con cajas rectangulares simples conectadas por flechas, iconos minimalistas de engranajes, reloj y gráfico de barras, sin texto incrustado dentro de la imagen, estilo limpio IEEE, sin sombras, sin gradientes, sin elementos decorativos"
+    },
+    "figura5.png": {
+        "prompt_ia": "2D technical vector diagram, engineering schematic, flat design, minimalista, fondo blanco puro, colores azul cobalto #0047AB y gris técnico #4A4A4A, negro para líneas y flechas, diagrama conceptual de roadmap de mantenimiento predictivo mostrando flujo desde sensores hasta gemelos digitales y colaboración humano-IA, con etapas conectadas por flechas curvas, iconos minimalistas de engranajes, gráficos, escudos de seguridad y redes, sin texto incrustado dentro de la imagen, estilo limpio y profesional IEEE, sin sombras, sin gradientes, sin elementos decorativos"
+    }
+}

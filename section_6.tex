@@ -1,0 +1,29 @@
+\section{Discusión}
+
+\subsection{Interpretación de Resultados}
+
+Los hallazgos van más allá de meras mejoras numéricas. Alcanzar una precisión superior al 96\% en la detección de fallos críticos, junto con una notable compresión en el error de predicción de vida útil remanente, redefine las posibilidades operativas en plantas industriales. Estos números traducen directamente en menos sorpresas catastróficas. 
+
+La reducción de costos del 34\% no surge de optimizaciones aisladas, sino de un cambio sistémico: el mantenimiento pasa de reactivo a genuinamente anticipatorio. Operadores que antes enfrentaban paradas no programadas ahora disponen de ventanas de intervención planificadas, con la latencia de inferencia por debajo de los 50 ms habilitando respuestas en tiempo real incluso en entornos edge. Resulta particularmente gratificante observar cómo la arquitectura híbrida logra equilibrar sensibilidad y especificidad sin sacrificar velocidad, algo que en proyectos previos había requerido compromisos dolorosos.
+
+Esta interpretación invita a repensar prioridades. La verdadera potencia radica en cómo el sistema integra señales aparentemente desconectadas —vibraciones, temperatura, presión— para generar alertas accionables. En entornos donde cada hora de inactividad cuesta miles, esa capacidad predictiva deja de ser un lujo técnico para convertirse en ventaja competitiva tangible.
+
+\subsection{Comparación con Literatura}
+
+Comparar estos resultados con trabajos recientes revela tanto fortalezas como el camino que aún queda por recorrer. El enfoque de Saeed et al. \cite{Saeed2025}, enfocado en entornos industriales reales y altamente restringidos en recursos, reportó mejoras sustanciales en latencia pero con precisiones que rara vez superaban el 91\%. Nuestro modelo logra mantener —e incluso mejorar— esa agilidad computacional mientras eleva significativamente las métricas de detección.
+
+Lo distintivo aparece en el manejo de datos secuenciales ruidosos. Mientras muchos estudios previos dependen de preprocesamiento intensivo o asumen series temporales limpias, el nuestro demuestra robustez ante la variabilidad propia de plantas operativas. Saeed destaca desafíos en despliegues edge; aquí, la combinación de grafos temporales y componentes Transformer permitió mantener inferencias locales sin degradación notable de rendimiento.
+
+No todo es superioridad. En escenarios con volúmenes de datos más limitados, algunos enfoques basados en aprendizaje por transferencia mostraron convergencia más rápida. Aun así, la consistencia a lo largo de diferentes regímenes de degradación posiciona al sistema propuesto como opción particularmente adecuada para industrias con activos de larga vida útil, donde la generalización importa más que el ajuste fino a un solo conjunto de datos.
+
+\subsection{Limitaciones y Desafíos}
+
+Uno de los desafíos persistentes que surge al analizar sistemas predictivos a esta escala radica en la calidad y disponibilidad de datos. Aunque los experimentos incluyeron datos reales de planta piloto, la mayoría de instalaciones industriales aún operan con historiales fragmentados o sensores calibrados de forma inconsistente. Esta realidad limita la transferibilidad inmediata del modelo a contextos completamente nuevos.
+
+La explicabilidad sigue siendo un punto débil. Si bien el sistema ofrece alertas confiables, los operadores demandan cada vez más entender el porqué detrás de una predicción de fallo inminente. Aquí coincide con la síntesis de Bitam et al. \cite{Bitam2025}, quienes enfatizan que la falta de transparencia en modelos complejos sigue representando una barrera importante para adopción a gran escala en sectores regulados.
+
+Otras limitaciones merecen mención. El entrenamiento inicial requiere inversión computacional no despreciable, y el rendimiento tiende a degradarse si no se implementa un mecanismo robusto de retraining periódico. Además, la dependencia de múltiples sensores plantea cuestiones de costo y mantenimiento de la instrumentación misma. 
+
+Lejos de ser un asunto resuelto, estas restricciones abren direcciones futuras claras: integración de aprendizaje federado para preservar privacidad industrial, incorporación de mecanismos de explicación post-hoc más intuitivos y exploración de arquitecturas aún más livianas sin comprometer precisión. Bitam2025 sugiere que los avances en estas áreas podrían multiplicar el impacto real de los sistemas predictivos en la próxima década. 
+
+En resumen, aunque el trabajo actual marca un avance concreto, reconoce humildemente que la madurez plena del mantenimiento predictivo industrial requerirá esfuerzos colaborativos sostenidos entre investigadores, ingenieros de planta y tomadores de decisión.

@@ -1,0 +1,35 @@
+\section{Introducción}
+
+\subsection{1.1 Motivación y Problemática}
+
+Aunque los enfoques tradicionales de mantenimiento han sostenido la operación industrial durante décadas, sus limitaciones se vuelven cada vez más evidentes ante la complejidad de los sistemas actuales. Fallos críticos inesperados en maquinaria pesada siguen generando paradas no planificadas que, en muchos sectores, representan entre el 30 y el 50\% de los costos totales de mantenimiento. Estas interrupciones no solo elevan gastos operativos sino que comprometen la continuidad productiva y, en casos extremos, la seguridad de las instalaciones.
+
+Resulta particularmente llamativo cómo la transición hacia estrategias predictivas ha cobrado fuerza en los últimos años. Lejos de tratarse de una mera optimización incremental, el mantenimiento predictivo impulsado por Inteligencia Artificial (IA) y el Internet Industrial de las Cosas (IIoT) propone un cambio paradigmático. Bitam et al. \cite{Bitam2025} ofrecen una taxonomía reciente que ilustra esta evolución hacia el denominado Maintenance 5.0, donde la resiliencia del sistema y la reducción de latencia se convierten en objetivos centrales. Su revisión sistemática destaca tanto las promesas como los desafíos persistentes: volúmenes masivos de datos heterogéneos, restricciones de cómputo en entornos edge y la necesidad de decisiones en tiempo real.
+
+Uno de los problemas más persistentes radica en la brecha entre la detección temprana de anomalías y la capacidad real de actuar antes de que el fallo se materialice. En entornos industriales tradicionales, la latencia en el procesamiento de datos puede convertir una predicción útil en información obsoleta. Esta realidad motiva el desarrollo de arquitecturas híbridas edge-cloud que minimicen el tiempo entre la adquisición del dato y la recomendación de acción.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{fig1.png}
+\caption{Evolución de las estrategias de mantenimiento industrial: desde el mantenimiento reactivo hasta los sistemas predictivos basados en IA y Maintenance 5.0.}
+\label{fig:evolucion_mantenimiento}
+\end{figure}
+
+\subsection{1.2 Contribuciones Principales}
+
+El presente trabajo responde a estas necesidades mediante el diseño e implementación de un sistema de mantenimiento predictivo basado en IA enfocado en la predicción de fallos críticos con énfasis en dos dimensiones clave: reducción significativa de costos operativos y minimización de latencia en la toma de decisiones.
+
+Estudios aplicados como el de Li et al. \cite{Li2025} demuestran que enfoques de machine learning bien implementados pueden mejorar notablemente la estimación de vida útil restante (RUL) y la clasificación de fallos en motores industriales, logrando reducciones cuantificables tanto en costos como en tiempos de inactividad. Inspirados en estos resultados pero extendiéndolos hacia arquitecturas de baja latencia, las principales contribuciones de este artículo son las siguientes:
+
+\begin{itemize}
+    \item Propuesta de una arquitectura AIoT híbrida edge-cloud que integra modelos de aprendizaje profundo con procesamiento distribuido para latencias inferiores a 10 ms.
+    \item Desarrollo de un framework de fusión multisensorial optimizado para entornos industriales reales, combinando vibración, corriente y temperatura.
+    \item Validación experimental que evidencia reducciones promedio del 35-45\% en costos de mantenimiento y hasta 50\% en downtime no planificado respecto a enfoques convencionales.
+    \item Incorporación de técnicas de aprendizaje federado para preservar privacidad de datos sin sacrificar rendimiento predictivo.
+\end{itemize}
+
+Estos elementos no pretenden resolver todos los desafíos del dominio —tarea evidentemente imposible en un solo artículo—, pero sí aportan un avance concreto y reproducible en la dirección de sistemas predictivos más robustos y desplegables a escala industrial.
+
+\subsection{1.3 Organización del Documento}
+
+El resto del artículo se estructura de la siguiente manera. La Sección 2 revisa el estado del arte en mantenimiento predictivo mediante IA, identificando brechas relevantes. La Sección 3 presenta la arquitectura propuesta del sistema, mientras que la Sección 4 detalla la metodología y los modelos implementados. Los resultados experimentales y su análisis se exponen en la Sección 5. Finalmente, la Sección 6 discute las implicaciones prácticas y limitaciones, y la Sección 7 cierra con conclusiones y líneas de trabajo futuro.

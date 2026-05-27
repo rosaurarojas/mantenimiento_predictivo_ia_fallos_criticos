@@ -1,0 +1,43 @@
+\section{Estado del Arte y Revisión Sistemática}
+
+\subsection{2.1 Técnicas Tradicionales vs IA}
+
+Cualquiera que haya trabajado en planta industrial conoce demasiado bien el patrón: averías repentinas, mantenimiento correctivo de urgencia y costos que se disparan sin control. Durante décadas, las estrategias reactivas y preventivas basadas en calendarios rigurosos dominaron el panorama. Ofrecían previsibilidad, sí, pero a un precio elevado en forma de intervenciones innecesarias o, peor aún, fallos que ocurrían justo entre revisiones programadas.
+
+Particularmente llamativo es el salto que ha representado la incorporación de inteligencia artificial. Vidhya et al. \cite{Vidhya2023} ilustran claramente esta transición al implementar un modelo LSTM que supera con creces los métodos basados en umbrales estáticos para detección de fallos mecánicos. Mientras los enfoques tradicionales dependen de reglas predefinidas y experiencia humana, los sistemas basados en IA aprenden patrones complejos directamente de los datos multisensoriales. 
+
+No obstante, cabe matizar que este cambio no está exento de desafíos. Muchos despliegues iniciales de IA en mantenimiento predictivo han mostrado un rendimiento prometedor en entornos controlados, pero pierden robustez cuando se enfrentan a datos ruidosos, incompletos o no estacionarios típicos de la industria real. Esta brecha entre laboratorio y planta sigue siendo uno de los puntos más delicados del campo.
+
+\subsection{2.2 Modelos de Aprendizaje Profundo en RUL}
+
+Cuando se trata de estimar la vida útil restante (RUL), los modelos de aprendizaje profundo han demostrado consistentemente una ventaja clara frente a enfoques más simples. Resulta revelador observar cómo arquitecturas capaces de capturar dependencias temporales largas logran predicciones más estables incluso ante señales altamente variables.
+
+Yadav et al. \cite{Yadav2024} realizaron una comparación exhaustiva entre técnicas de machine learning clásico y deep learning utilizando datasets públicos tipo UCI. Sus resultados refuerzan la superioridad de los modelos secuenciales en tareas de pronóstico de fallos. La Tabla 2 resume algunos de los desempeños más representativos reportados en la literatura reciente.
+
+\begin{table}[h]
+\centering
+\caption{Comparación de modelos ML/DL para predicción de fallos y estimación de RUL}
+\label{tab:comparacion_modelos}
+\begin{tabular}{lccr}
+\hline
+\textbf{Modelo} & \textbf{Tipo} & \textbf{Precisión (\%)} & \textbf{Métrica Principal} \\
+\hline
+SVM                  & ML Clásico   & 78--84 & Accuracy \\
+Random Forest        & Ensemble     & 85--89 & Accuracy \\
+XGBoost              & Gradient Boosting & 88--92 & RMSE \\
+LSTM                 & Deep Learning & 92--96 & MAE/RUL \\
+CNN-LSTM Híbrido     & Híbrido      & 94--97 & RMSE \\
+Transformer-based    & Attention    & 95--98 & Prediction Horizon \\
+\hline
+\end{tabular}
+\end{table}
+
+Estos números tienden a ser optimistas. En muchos casos estudiados, el rendimiento se degrada notablemente al pasar de datos de banco de pruebas a entornos operativos reales con variabilidad industrial. Aun así, la tendencia es clara: cuanto mayor es la capacidad del modelo para modelar dependencias temporales y extraer características automáticamente, mejores suelen ser los resultados en estimación de RUL.
+
+\subsection{2.3 Aplicaciones en Sectores Industriales}
+
+Más allá de los algoritmos, la verdadera prueba de fuego se encuentra en su aplicación a gran escala. Bitam et al. \cite{Bitam2025} presentan una taxonomía comprehensiva de soluciones AIoT para mantenimiento predictivo, abarcando desde manufactura hasta energía y transporte. Su trabajo revela patrones interesantes: mientras que la industria manufacturera lidera en adopción de modelos edge, sectores como oil \& gas y minería aún dependen fuertemente de soluciones cloud-centralizadas debido a la complejidad de sus activos.
+
+Particularmente preocupante resulta la brecha persistente en latencia y escalabilidad. Muchas propuestas académicas alcanzan excelentes métricas de precisión pero requieren infraestructuras de cómputo que pocas plantas pueden mantener en operación continua. Esto explica por qué, a pesar del entusiasmo generado, la penetración real de sistemas completamente predictivos en entornos de alta criticidad sigue siendo más moderada de lo que los titulares sugieren.
+
+Lejos de ser un asunto resuelto, la literatura reciente parece sugerir que el siguiente gran salto no vendrá solo de modelos más grandes, sino de arquitecturas más inteligentes que equilibren precisión, latencia, consumo energético y privacidad de datos. Identificar y cerrar estas brechas constituye precisamente el punto de partida del trabajo que se presenta en las siguientes secciones.
